@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Scribe's Path: A Guide to Bible Translation for Students</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+
+      body {
+          background: linear-gradient(135deg, #0c1445 0%, #1a237e 30%, #283593 70%, #3949ab 100%);
+          color: #e0e0ff;
+          line-height: 1.6;
+          min-height: 100vh;
+          padding: 15px;
+          position: relative;
+          overflow-x: hidden;
+      }
+
+
+      body::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: radial-gradient(circle at 10% 20%, rgba(63, 81, 181, 0.2) 0%, rgba(13, 19, 76, 0) 40%);
+          z-index: -1;
+      }
+
+
+      .container {
+          max-width: 800px;
+          margin: 0 auto;
+      }
+
+
+      header {
+          text-align: center;
+          padding: 30px 15px;
+          position: relative;
+          margin-bottom: 20px;
+      }
+
+
+      .logo {
+          font-size: 2rem;
+          margin-bottom: 10px;
+          color: #bb86fc;
+      }
+
+
+      h1 {
+          font-size: 2.5rem;
+          margin-bottom: 15px;
+          text-shadow: 0 0 10px rgba(187, 134, 252, 0.5);
+          background: linear-gradient(to right, #e0e0ff, #bb86fc);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          letter-spacing: 1px;
+      }
+
+
+      .subtitle {
+          font-size: 1.2rem;
+          max-width: 800px;
+          margin: 0 auto 20px;
+          color: #bbdefb;
+          font-weight: 300;
+      }
+
+
+      .intro {
+          background: rgba(25, 33, 104, 0.6);
+          border-radius: 15px;
+          padding: 20px;
+          margin: 20px auto;
+          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+          border: 1px solid rgba(187, 134, 252, 0.2);
+          backdrop-filter: blur(10px);
+      }
+
+
+      .intro p {
+          font-size: 1.1rem;
+          margin-bottom: 15px;
+          text-align: center;
+      }
+
+
+      .modules {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          margin-top: 30px;
+      }
+
+
+      .module {
+          background: rgba(25, 33, 104, 0.6);
+          border-radius: 15px;
+          padding: 20px;
+          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+          border: 1px solid rgba(187, 134, 252, 0.2);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          backdrop-filter: blur(10px);
+      }
+
+
+      .module:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+          border-color: rgba(187, 134, 252, 0.4);
+      }
+
+
+      .module-header {
+          display: flex;
+          align-items: center;
+          margin-bottom: 15px;
+          padding-bottom: 10px;
+          border-bottom: 1px solid rgba(187, 134, 252, 0.3);
+      }
+
+
+      .module-number {
+          background: linear-gradient(135deg, #5c6bc0, #3949ab);
+          width: 45px;
+          height: 45px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.3rem;
+          font-weight: bold;
+          margin-right: 12px;
+          box-shadow: 0 0 10px rgba(92, 107, 192, 0.5);
+          flex-shrink: 0;
+      }
+
+
+      .module-title {
+          font-size: 1.6rem;
+          color: #bbdefb;
+      }
+
+
+      .module-subtitle {
+          font-size: 1rem;
+          color: #9fa8da;
+          margin-top: 3px;
+          font-style: italic;
+      }
+
+
+      .questions {
+          margin-top: 15px;
+      }
+
+
+      .question {
+          background: rgba(30, 39, 119, 0.4);
+          border-radius: 10px;
+          padding: 15px;
+          margin-bottom: 15px;
+          border-left: 3px solid #5c6bc0;
+      }
+
+
+      .question-title {
+          font-size: 1.1rem;
+          margin-bottom: 10px;
+          color: #bbdefb;
+          display: flex;
+          align-items: flex-start;
+      }
+
+
+      .question-title i {
+          margin-right: 8px;
+          color: #bb86fc;
+          margin-top: 3px;
+      }
+
+
+      footer {
+          text-align: center;
+          padding: 30px 15px;
+          margin-top: 40px;
+          color: #9fa8da;
+          font-size: 0.9rem;
+          border-top: 1px solid rgba(187, 134, 252, 0.2);
+      }
+
+
+      /* Mobile-first media queries */
+      @media (max-width: 768px) {
+          body {
+              padding: 12px;
+          }
+         
+          header {
+              padding: 25px 10px;
+          }
+         
+          h1 {
+              font-size: 2.2rem;
+          }
+        
+          .subtitle {
+              font-size: 1.1rem;
+          }
+        
+          .intro {
+              padding: 18px;
+          }
+        
+          .intro p {
+              font-size: 1rem;
+          }
+        
+          .module {
+              padding: 18px;
+          }
+        
+          .module-header {
+              flex-direction: column;
+              align-items: flex-start;
+          }
+        
+          .module-number {
+              margin-bottom: 10px;
+          }
+        
+          .module-title {
+              font-size: 1.5rem;
+          }
+      }
+
+
+      @media (max-width: 480px) {
+          body {
+              padding: 10px;
+          }
+         
+          header {
+              padding: 20px 8px;
+          }
+         
+          h1 {
+              font-size: 1.8rem;
+          }
+        
+          .subtitle {
+              font-size: 1rem;
+          }
+        
+          .logo {
+              font-size: 1.8rem;
+          }
+        
+          .intro {
+              padding: 15px;
+              margin: 15px auto;
+          }
+        
+          .intro p {
+              font-size: 0.95rem;
+          }
+        
+          .modules {
+              gap: 15px;
+              margin-top: 20px;
+          }
+        
+          .module {
+              padding: 15px;
+          }
+        
+          .module-title {
+              font-size: 1.4rem;
+          }
+        
+          .module-subtitle {
+              font-size: 0.9rem;
+          }
+        
+          .question {
+              padding: 12px;
+          }
+        
+          .question-title {
+              font-size: 1rem;
+          }
+        
+          footer {
+              padding: 25px 10px;
+              font-size: 0.8rem;
+          }
+      }
+     
+      /* Additional mobile enhancements */
+      @media (max-width: 360px) {
+          h1 {
+              font-size: 1.6rem;
+          }
+         
+          .module-title {
+              font-size: 1.3rem;
+          }
+         
+          .question-title {
+              font-size: 0.95rem;
+          }
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+      <header>
+          <div class="logo">
+              <i class="fas fa-bible"></i>
+          </div>
+          <h1>The Scribe's Path: A Guide to Bible Translation for Students</h1>
+          <p class="subtitle">Mastering the Sacred Art of Biblical Translation</p>
+      </header>
+
+
+      <section class="intro">
+          <p>Of course. Here is the entire "Scribe's Path" curriculum, adapted to be easily understood by a 12th-grader. The core concepts remain the same, but the language is more direct and relatable.</p>
+      </section>
+
+
+      <div class="modules">
+          <!-- Module 1 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">1</div>
+                  <div>
+                      <h2 class="module-title">The "Why"</h2>
+                      <p class="module-subtitle">Getting the Foundation Right</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-question-circle"></i>
+                          <span>Lesson 1.1 (Why Translation Matters)</span>
+                      </div>
+                      <p>Think of the Bible as a message from God. "Inspiration" means God guided the original writers to get it perfect (2 Timothy 3:16). "Preservation" means God promised to protect that message through time so we can have it today (Psalm 12:6-7). Imagine you're delivering a critical message from a king. You wouldn't change the words or try to "make it sound better," right? Your job is to deliver it exactly as it was written. A Bible translator has the same job: to pass on God's message with total accuracy.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-history"></i>
+                          <span>Lesson 1.2 (The Story of the English Bible)</span>
+                      </div>
+                      <p>To translate the Bible, you need to know its history. People like John Wycliffe and William Tyndale risked their lives to translate the Bible into English. The most famous English version, the King James Version (KJV), was completed in 1611. Its translators used a set of Greek manuscripts called the "Textus Receptus" (or "Received Text"), which was the standard for centuries. This is different from many modern Bibles, which use a different set of manuscripts. The KJV's goal was to be a faithful, word-for-word translation.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-brain"></i>
+                          <span>Lesson 1.3 (The Right Mindset for a Translator)</span>
+                      </div>
+                      <p>This isn't just an academic project; it's a spiritual one. A good translator needs three key traits: 1. Humility: You're handling God's words, not just any old book. You're a servant of the text, not its master. 2. Prayerfulness: You should constantly ask for wisdom to understand and translate the text correctly. 3. Commitment to Accuracy: Your personal opinions don't matter. Your job is to show what the text says, not what you think it means. You have to be like a neutral reporter, focused only on the facts of the text.</p>
+                  </div>
+              </div>
+          </div>
+
+
+          <!-- Module 2 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">2</div>
+                  <div>
+                      <h2 class="module-title">The Building Blocks</h2>
+                      <p class="module-subtitle">Learning the Languages</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-language"></i>
+                          <span>Lesson 2.1 (Intro to Biblical Hebrew)</span>
+                      </div>
+                      <p>Let's start with the language of the Old Testament. Hebrew has 22 letters and is read from right to left. Vowels are shown by little dots and dashes around the letters. Here are 10 key words from Genesis 1:1 to get you started: *Bereshit*: In the beginning *Bara*: He created *Elohim*: God *Hashamayim*: The heavens *Ha'aretz*: The earth</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-language"></i>
+                          <span>Lesson 2.2 (Intro to Koine Greek)</span>
+                      </div>
+                      <p>Now for the language of the New Testament. Greek has 24 letters. Here are 10 key words from John 1:1: *En archē*: In the beginning *ēn*: was *ho Logos*: the Word *kai*: and *Theos*: God</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-book"></i>
+                          <span>Lesson 2.3 (Grammar is Different!)</span>
+                      </div>
+                      <p>This is super important. In English, word order is everything ("Dog bites man" is different from "Man bites dog"). In Greek, the endings of the words tell you what role they play in the sentence. For example, you can tell which word is the subject and which is the object by looking at their endings, no matter where they are in the sentence. A translator has to pay attention to these endings, not just the word order.</p>
+                  </div>
+              </div>
+          </div>
+
+
+          <!-- Module 3 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">3</div>
+                  <div>
+                      <h2 class="module-title">The Translator's Toolkit</h2>
+                      <p class="module-subtitle">Tools of the Trade</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-search"></i>
+                          <span>Lesson 3.1 (Lexicons and Concordances)</span>
+                      </div>
+                      <p>You'll need two main tools. A concordance is like a search engine for the Bible; it helps you find every time a word is used. A lexicon is a special dictionary for an ancient language, telling you what a Hebrew or Greek word means. *Mini-Project:* Use a tool like Blue Letter Bible to look up "love" in John 3:16. You'll find the Greek word is agapaō. The lexicon will tell you this means a selfless, divine kind of love, not just any kind of love.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-align-left"></i>
+                          <span>Lesson 3.2 (Interlinear Bibles)</span>
+                      </div>
+                      <p>An interlinear Bible is your best friend when you're starting out. It shows the original Greek or Hebrew text, and right underneath each word, it gives you a basic English translation. It's like training wheels for translation, helping you see exactly which English word goes with which Greek or Hebrew word.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-laptop"></i>
+                          <span>Lesson 3.3 (Helpful Websites and Apps)</span>
+                      </div>
+                      <p>You don't need to buy expensive software. Here are three great free resources: 1. Blue Letter Bible (App/Website): The best for beginners. It combines the Bible text, a concordance, and a lexicon all in one easy-to-use package. 2. e-Sword (PC Software): A more powerful, downloadable program that lets you compare many Bibles and resources side-by-side. 3. BibleHub (Website): Its interlinear view is amazing because it also gives you a quick grammar summary for each word, which is incredibly helpful.</p>
+                  </div>
+              </div>
+          </div>
+
+
+          <!-- Module 4 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">4</div>
+                  <div>
+                      <h2 class="module-title">The How-To</h2>
+                      <p class="module-subtitle">Translating in Action</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-balance-scale"></i>
+                          <span>Lesson 4.1 (Word-for-Word vs. Thought-for-Thought)</span>
+                      </div>
+                      <p>This is the most important choice a translator makes. *Formal Equivalence (Word-for-Word):* Tries to translate each word and phrase as literally as possible. It trusts the reader to understand the original text's structure. The KJV is a famous example. *Dynamic Equivalence (Thought-for-Thought):* Tries to translate the main idea of a passage into modern, easy-to-read language. It often changes the original wording to do this. We will focus on Formal Equivalence because it's more faithful to the original text and less likely to insert the translator's personal opinions.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-pencil-alt"></i>
+                          <span>Lesson 4.2 (Your First Translation!)</span>
+                      </div>
+                      <p>Let's translate Genesis 1:1 together. Using an interlinear Bible and a lexicon, you'd find: *Bereshit* = "In the beginning" *Bara* = "he created" *Elohim* = "God" *et hashamayim* = "the heavens" *v'et ha'aretz* = "and the earth" Put it together, smooth out the English, and you get: "In the beginning God created the heaven and the earth." You did it!</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-comment-dots"></i>
+                          <span>Lesson 4.3 (What About Weird Phrases?)</span>
+                      </div>
+                      <p>Sometimes the Bible uses idioms, like when we say "it's raining cats and dogs." A good translator tries to keep the original imagery if it makes sense. For example, 1 Peter 1:13 says "gird up the loins of your mind." This comes from the image of a person tying up their long robe so they could run or work. Instead of just saying "prepare your minds," the KJV kept the powerful, original image.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-clipboard-check"></i>
+                          <span>Lesson 4.4 (Checking Your Work)</span>
+                      </div>
+                      <p>A good translator is a good editor. When you finish a translation, ask yourself these questions: *Consistent?* Did I use the same English word for the same Greek word every time? *Accurate?* Did I only translate what was there, without adding my own ideas? *Biased?* Did my personal beliefs sneak into my word choices? *Literal?* Is this a true "word-for-word" translation? *Double-Checked?* Did I look up my most important words in a lexicon?</p>
+                  </div>
+              </div>
+          </div>
+
+
+          <!-- Module 5 -->
+          <div class="module">
+              <div class="module-header">
+                  <div class="module-number">5</div>
+                  <div>
+                      <h2 class="module-title">The Final Challenge</h2>
+                      <p class="module-subtitle">Putting It All Together</p>
+                  </div>
+              </div>
+              <div class="questions">
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-church"></i>
+                          <span>Lesson 5.1 (Translating Big Christian Ideas)</span>
+                      </div>
+                      <p>Words like "justification," "propitiation," and "sanctification" are very specific theological terms. You can't just replace them with simple words like "making right" or "atonement," because that loses the precise meaning. A good translator uses one, precise English word for each of these key terms to keep the theology accurate.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-music"></i>
+                          <span>Lesson 5.2 (Translating Poetry)</span>
+                      </div>
+                      <p>Let's try translating Psalm 23. Hebrew poetry doesn't rhyme; it uses a structure called "parallelism," where the second line repeats or builds on the first line (e.g., "He maketh me to lie down in green pastures: he leadeth me beside the still waters"). Your job is to translate the words literally, which will allow the poetic structure of the original to shine through in English.</p>
+                  </div>
+                  <div class="question">
+                      <div class="question-title">
+                          <i class="fas fa-trophy"></i>
+                          <span>Lesson 5.3 (Your Final Project)</span>
+                      </div>
+                      <p>Time to show what you've learned. Your final project is to translate the entire book of Philemon from Greek. It's a short book, but it will use all your skills. You will need to turn in two things: 1. Your complete English translation of the book. 2. A short page of "Translator's Notes" where you explain your word choices for at least five key phrases, showing why you translated them the way you did.</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+
+      <footer>
+          <p>© 2023 The Scribe's Path | Mastering the Sacred Art of Biblical Translation</p>
+          <p>"Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth." - 2 Timothy 2:15 (KJV)</p>
+      </footer>
+  </div>
+</body>
+</html>
